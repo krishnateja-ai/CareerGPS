@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareerGPS — Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F2F5F8;
+  --paper-2: #E6EBF0;
+  --ink: #0B1220;
+  --ink-2: #59657A;
+  --ink-3: #98A4B3;
+  --route: #2563EB;
+  --route-soft: #8FAEFC;
+  --confirm: #0E7C66;
+  --warn: #B45309;
+  --danger: #B42318;
+  --line: #0B1220;
+  --line-soft: #CDD5DE;
+  --shadow: 0 1px 0 rgba(11,18,32,0.06), 0 14px 30px -18px rgba(11,18,32,0.22);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 16.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 8% 4%, rgba(37,99,235,0.07) 0%, transparent 38%),
+    radial-gradient(circle at 92% 86%, rgba(14,124,102,0.06) 0%, transparent 42%);
+  background-attachment: fixed;
+}
+.mono { font-family: 'JetBrains Mono', monospace; }
+.container { max-width: 1080px; margin: 0 auto; padding: 30px 32px 70px; }
+
+/* MASTHEAD */
+.masthead {
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 14px 0 11px;
+  margin-bottom: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.masthead-meta { color: var(--ink-2); }
+.masthead-meta strong { color: var(--ink); font-weight: 700; }
+
+/* HERO */
+.hero { margin-bottom: 80px; }
+.hero-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(38px, 8vw, 76px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  text-transform: lowercase;
+  margin-bottom: 16px;
+}
+.hero-title .accent { color: var(--route); }
+.hero-title .slash { color: var(--ink-3); }
+.hero-deck {
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(18px, 2.2vw, 23px);
+  max-width: 660px;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.hero-lede {
+  max-width: 580px;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  border-left: 2px solid var(--route);
+  padding-left: 16px;
+}
+.hero-meta {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-2);
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-soft);
+}
+.hero-meta strong { color: var(--ink); font-weight: 700; }
+
+/* SECTIONS */
+.section { margin-bottom: 72px; }
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before { content: ''; width: 30px; height: 1px; background: var(--ink); }
+.section-label .num { color: var(--route); font-weight: 700; }
+.section-title {
+  font-weight: 600;
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+  max-width: 720px;
+}
+.section-title em { font-style: italic; color: var(--route); font-weight: 400; }
+.section-intro { font-size: 15.5px; max-width: 620px; color: var(--ink); margin-bottom: 26px; }
+.section-intro .src { color: var(--ink-2); font-size: 13px; }
+
+/* EVIDENCE ROWS */
+.ev-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 1fr 80px;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line-soft);
+  font-size: 13.5px;
+}
+.ev-name { font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+.bar-wrap { display: flex; align-items: center; gap: 8px; }
+.bar-track { flex: 1; height: 7px; background: var(--paper-2); border-radius: 4px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; }
+.bar-label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--ink-2); min-width: 62px; text-align: right; }
+.ev-flag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--warn);
+  text-align: right;
+}
+
+/* GAP BARS */
+.gap-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 76px;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0;
+  font-size: 13.5px;
+}
+.gap-track { height: 8px; background: var(--paper-2); border-radius: 4px; overflow: hidden; }
+.gap-fill { height: 100%; border-radius: 4px; }
+.gap-sev {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+.gap-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.gap-stat-num { font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 800; }
+.gap-stat-label { font-size: 13.5px; color: var(--ink-2); }
+
+/* ROUTE COMPARISON - signature element */
+.route-map {
+  position: relative;
+  padding: 36px 20px 24px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.route-line-svg { width: 100%; height: 60px; display: block; margin-bottom: -10px; }
+.route-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.route-card {
+  background: var(--paper);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 18px 20px;
+  position: relative;
+}
+.route-card.alt { border: 2px solid var(--confirm); background: #F4FBF8; }
+.route-waypoint {
+  width: 14px; height: 14px; border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px var(--ink);
+  position: absolute;
+  top: -7px;
+}
+.route-card .route-waypoint { background: var(--danger); left: 24px; }
+.route-card.alt .route-waypoint { background: var(--confirm); }
+.route-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+}
+.route-name { font-weight: 600; font-size: 17px; margin-bottom: 4px; }
+.route-sub { font-size: 12.5px; color: var(--ink-2); margin-bottom: 12px; font-family: 'JetBrains Mono', monospace; }
+.route-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-bottom: 14px;
+  letter-spacing: 0.03em;
+}
+.route-badge.danger { background: #FBE7E5; color: var(--danger); }
+.route-badge.warn { background: #FCEEDD; color: var(--warn); }
+.route-score-label { font-size: 11px; color: var(--ink-2); font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.06em;}
+.route-score { font-family: 'JetBrains Mono', monospace; font-size: 30px; font-weight: 800; }
+.route-note {
+  margin-top: 16px;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-2);
+  border-left: 2px solid var(--route);
+  padding-left: 12px;
+}
+
+/* CREDENTIAL BOX */
+.cred-box {
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--warn);
+  border-radius: 6px;
+  padding: 20px 22px;
+  font-size: 14.5px;
+}
+.cred-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--warn);
+  margin-bottom: 10px;
+}
+.cred-box p { margin-bottom: 12px; }
+.cred-box ul { margin: 0 0 0 20px; padding: 0; }
+.cred-box li { margin-bottom: 7px; color: var(--ink-2); font-size: 14px; }
+.cred-box li strong { color: var(--ink); font-weight: 600; }
+
+/* TASK CARDS */
+.task-card {
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--route);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  font-size: 14.5px;
+}
+.task-num { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--route); margin-right: 8px; }
+.task-meta { color: var(--ink-2); font-size: 13px; margin-top: 6px; line-height: 1.5; }
+.task-meta .lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ink-3);
+  margin-right: 6px;
+}
+.task-more {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* PICKER */
+.picker {
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.picker-head {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 22px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.picker-head .accent { color: var(--route-soft); }
+.status-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--route-soft);
+  display: inline-block;
+  margin-right: 6px;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:.5;transform:scale(.9)} 50%{opacity:1;transform:scale(1.1)} }
+.picker-body { display: grid; grid-template-columns: 1fr 1fr; }
+.picker-inputs { padding: 24px; border-right: 1px solid var(--line-soft); background: #fff; }
+.picker-result { padding: 24px; background: var(--paper-2); min-height: 280px; display: flex; flex-direction: column; }
+.picker-group { margin-bottom: 24px; }
+.picker-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.picker-label .num {
+  background: var(--ink); color: #fff;
+  width: 18px; height: 18px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; border-radius: 3px;
+}
+.pbtn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 0 6px 6px 0;
+  transition: all 0.12s;
+}
+.pbtn:hover { background: var(--paper-2); }
+.pbtn.active { background: var(--ink); color: #fff; }
+
+.result-readout { font-family: 'JetBrains Mono', monospace; }
+.result-empty { color: var(--ink-3); font-style: italic; font-size: 15px; margin-top: 40px; max-width: 280px; }
+.result-score { font-size: 38px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+.result-readiness {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+.result-explain { font-family: 'Source Serif 4', serif; font-size: 14px; color: var(--ink); margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line-soft); }
+
+/* FOOTER */
+.footer {
+  border-top: 2px solid var(--ink);
+  padding-top: 20px;
+  margin-top: 50px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer .ornament { color: var(--route); }
+
+@media (max-width: 720px) {
+  .ev-row { grid-template-columns: 1fr; row-gap: 6px; }
+  .gap-row { grid-template-columns: 1fr; row-gap: 5px; }
+  .route-cards { grid-template-columns: 1fr; }
+  .picker-body { grid-template-columns: 1fr; }
+  .picker-inputs { border-right: none; border-bottom: 1px solid var(--line-soft); }
+}
+
+/* INTAKE FORM */
+.intake-banner {
+  background: #FFF8E8;
+  border: 1px solid #E8D8AE;
+  border-left: 3px solid var(--warn);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-bottom: 22px;
+}
+.intake-banner strong { color: var(--ink); }
+.intake-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  background: #fff;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+}
+.intake-field { margin-bottom: 16px; }
+.intake-field.full { grid-column: 1 / -1; }
+.intake-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.intake-label .opt { color: var(--ink-3); font-style: italic; text-transform: none; letter-spacing: 0; font-family: 'Source Serif 4', serif; font-size: 11.5px; }
+.intake-input, .intake-select {
+  width: 100%;
+  border: 1.5px solid var(--line-soft);
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 14px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.intake-input:focus, .intake-select:focus { outline: none; border-color: var(--route); }
+.upload-zone {
+  border: 1.5px dashed var(--line-soft);
+  border-radius: 6px;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-2);
+  background: var(--paper);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+.upload-zone:hover { border-color: var(--route); }
+.upload-zone input[type="file"] { display: none; }
+.upload-zone .upload-filename { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--route); margin-top: 6px; }
+.rating-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.rating-row .rating-skill { flex: 1; font-size: 13.5px; }
+.rating-row input[type="range"] { flex: 2; }
+.rating-row .rating-val { font-family: 'JetBrains Mono', monospace; font-size: 13px; width: 18px; text-align: center; }
+.intake-submit {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 24px;
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.intake-submit:hover { background: var(--route); }
+.intake-secondary {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-2);
+  background: transparent;
+  border: 1.5px solid var(--line-soft);
+  border-radius: 6px;
+  padding: 11px 18px;
+  cursor: pointer;
+  margin-top: 6px;
+  margin-left: 8px;
+}
+.intake-secondary:hover { border-color: var(--ink); color: var(--ink); }
+.preview-toggle-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.example-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+@media (max-width: 720px) {
+  .intake-grid { grid-template-columns: 1fr; padding: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="masthead">
+    <div><strong>CAREERGPS</strong> · field guide</div>
+    <div class="masthead-meta">Evidence-grounded navigation</div>
+    <div class="masthead-meta">100x Capstone 3 · <strong>verified output</strong></div>
+  </header>
+
+  <section class="hero">
+    <h1 class="hero-title">career<span class="slash">/</span><span class="accent">gps</span></h1>
+    <p class="hero-deck">10 million graduates a year. Fewer than half employable. The crisis isn't ambition — it's navigation.</p>
+    <p class="hero-lede">Priya sent 140 applications and got 4 responses. Every advisor she asked gave her a different answer, because none of them knew where she actually stood. This system does — and shows its reasoning at every step.</p>
+    <div class="hero-meta">
+      <span><strong>15/15</strong> evals passing</span>
+      <span><strong>5</strong> brief scenarios addressed</span>
+      <span><strong>4</strong> sourced job postings</span>
+      <span>real GitHub repo, actually cloned</span>
+    </div>
+  </section>
+
+  <section class="section" id="intake-section">
+    <div class="section-label"><span class="num">§ 01</span> Submit a profile</div>
+    <h2 class="section-title">Built for <em>any</em> candidate.</h2>
+    <p class="section-intro">Every field below is what the actual local tool (<code class="mono">run_careergps.py</code>) accepts. This page can't clone a GitHub repo or call an LLM on its own — those need the real Python backend, included in the download. Fill this in and submit to see exactly what the tool would do with it; what's shown below is Priya's real, verified output from the actual backend, used here as the worked example.</p>
+
+    <div class="intake-banner">
+      <strong>How this works:</strong> this form mirrors the CLI's inputs exactly. Submitting it shows you the equivalent command and a preview of the report shape — running the real analysis (cloning your repo, reading your resume, scoring your gap) requires the downloaded backend on your machine. See § 07 for the exact command this form maps to.
+    </div>
+
+    <form class="intake-grid" id="intake-form" onsubmit="return false;">
+      <div class="intake-field">
+        <label class="intake-label">Full name</label>
+        <input class="intake-input" type="text" id="f-name" placeholder="e.g. Priya Deshmukh">
+      </div>
+      <div class="intake-field">
+        <label class="intake-label">Target role</label>
+        <select class="intake-select" id="f-role">
+          <option value="">— select —</option>
+          <option>Backend Engineer</option>
+          <option>QA Automation Engineer</option>
+          <option>Software Developer (Fresher/Trainee)</option>
+          <option>Technical Writer</option>
+          <option>Developer Relations (DevRel)</option>
+          <option value="__other">Other role (tries live search)</option>
+        </select>
+      </div>
+      <div class="intake-field">
+        <label class="intake-label">Target location <span class="opt">optional</span></label>
+        <input class="intake-input" type="text" id="f-location" placeholder="e.g. Pune">
+      </div>
+      <div class="intake-field">
+        <label class="intake-label">College tier <span class="opt">optional — only adds context if tier-2/3</span></label>
+        <input class="intake-input" type="text" id="f-tier" placeholder="e.g. NAAC B+, Nagpur — or leave blank">
+      </div>
+
+      <div class="intake-field full">
+        <label class="intake-label">Resume <span class="opt">PDF — claims get treated as claims, not verified skill</span></label>
+        <div class="upload-zone" onclick="document.getElementById('f-resume').click()">
+          <input type="file" id="f-resume" accept=".pdf" onchange="cgFileChosen(this,'resume-name')">
+          📄 Click to upload resume.pdf (or drag here)
+          <div class="upload-filename" id="resume-name"></div>
+        </div>
+      </div>
+
+      <div class="intake-field">
+        <label class="intake-label">GitHub repo URL <span class="opt">optional — actually cloned &amp; analyzed locally</span></label>
+        <input class="intake-input" type="text" id="f-github" placeholder="https://github.com/username/repo">
+      </div>
+      <div class="intake-field">
+        <label class="intake-label">Portfolio / website <span class="opt">optional, for your reference</span></label>
+        <input class="intake-input" type="text" id="f-website" placeholder="https://yourname.dev">
+      </div>
+
+      <div class="intake-field full">
+        <label class="intake-label">Other documents <span class="opt">optional — certificates, transcripts, project docs (.pdf, .docx)</span></label>
+        <div class="upload-zone" onclick="document.getElementById('f-other').click()">
+          <input type="file" id="f-other" accept=".pdf,.doc,.docx" multiple onchange="cgFileChosen(this,'other-name')">
+          📎 Click to upload supporting documents
+          <div class="upload-filename" id="other-name"></div>
+        </div>
+      </div>
+
+      <div class="intake-field full">
+        <label class="intake-label">Self-rated skills <span class="opt">drag to rate 0–5 — treated as a claim, evidence still wins on conflict</span></label>
+        <div id="rating-rows"></div>
+      </div>
+
+      <div class="intake-field full">
+        <button class="intake-submit" onclick="cgSubmitIntake()">See what the tool would do →</button>
+        <button class="intake-secondary" onclick="cgLoadPriyaExample()">Load Priya's example instead</button>
+      </div>
+    </form>
+
+    <div id="intake-output" style="margin-top:18px"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="num">§ 02</span> Where she actually stands</div>
+    <h2 class="section-title">Self-rating vs. <em>evidence</em>.</h2>
+    <div class="preview-toggle-bar">
+      <p class="section-intro" style="margin-bottom:0">Priya rated her own skills from memory. Her resume and a real, cloned-and-analyzed GitHub repo say something more conservative. When they disagree, evidence wins — but the disagreement itself is shown, never silently overwritten.</p>
+      <span class="example-tag">Priya — worked example</span>
+    </div>
+    <div id="ev-rows"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="num">§ 03</span> Gap vs. the role she wants</div>
+    <h2 class="section-title">Backend Engineer, <em>Pune</em>.</h2>
+    <div class="gap-stat">
+      <span class="gap-stat-num">8/9</span>
+      <span class="gap-stat-label">required skills have zero current evidence</span>
+    </div>
+    <p class="section-intro src">Source: Glassdoor backend-developer listings, Pune, May 2026 — every requirement below is a literal string from a real posting, not generated.</p>
+    <div id="gap-rows"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="num">§ 04</span> Two real routes</div>
+    <h2 class="section-title">The goal stays on the <em>map</em>.</h2>
+    <p class="section-intro">The requested role is never dropped, no matter the score — enforced in code and covered by a regression test, not just promised in a paragraph. An alternate is only shown when it measurably narrows the gap.</p>
+
+    <div class="route-map">
+      <svg class="route-line-svg" viewBox="0 0 100 20" preserveAspectRatio="none">
+        <line x1="12" y1="10" x2="88" y2="10" stroke="#CDD5DE" stroke-width="1.5" stroke-dasharray="3,3"/>
+      </svg>
+      <div class="route-cards">
+        <div class="route-card">
+          <div class="route-waypoint"></div>
+          <div class="route-tag">requested route</div>
+          <div class="route-name">Backend Engineer</div>
+          <div class="route-sub">junior · Pune</div>
+          <div class="route-badge danger">not yet competitive</div>
+          <div class="route-score-label">gap score</div>
+          <div class="route-score">0.94</div>
+        </div>
+        <div class="route-card alt">
+          <div class="route-waypoint"></div>
+          <div class="route-tag">⟶ smaller measured gap</div>
+          <div class="route-name">QA Automation Engineer</div>
+          <div class="route-sub">junior · India general</div>
+          <div class="route-badge warn">close</div>
+          <div class="route-score-label">gap score</div>
+          <div class="route-score">0.50</div>
+        </div>
+      </div>
+      <div class="route-note">Manual testing experience and basic Selenium already partially cover this route's requirements. Backend stays the stated goal — this is a measured comparison, not a redirect.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="num">§ 05</span> A note on college tier</div>
+    <h2 class="section-title">Named, not <em>hidden</em>.</h2>
+    <div class="cred-box">
+      <div class="cred-label">brief scenario 4 · credential bias</div>
+      <p>Candidates from tier-2/tier-3 colleges report real, lower callback rates at brand-name companies leaning on campus recruiting pipelines. This is a market pattern, not a verdict on capability — and reporting on similar starting points shows it measurably narrows with the right channel, not by waiting for the bias to disappear.</p>
+      <ul>
+        <li><strong>Ship 2–3 real projects</strong> with clean READMEs — off-campus hiring weighs this more than college name.</li>
+        <li><strong>Target growth-stage startups and SaaS</strong> directly — they hire off-campus on skill more often than large brand-name firms.</li>
+        <li><strong>Use public coding challenges</strong> to build a skill signal that exists independently of where you studied.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label"><span class="num">§ 06</span> This week</div>
+    <h2 class="section-title">Four tasks, each with a <em>faster way to learn it</em>.</h2>
+    <p class="section-intro">Capped at four, always — the brief is explicit that Priya needs a short, doable list, not everything wrong with her profile at once. Each task ships with a verification step <em>and</em> a specific suggestion for using a tool like Claude or NotebookLM to ramp up faster on that exact gap — never a generic "go learn AI" pointer.</p>
+    <div id="task-cards"></div>
+  </section>
+
+  <section class="section" id="picker-section">
+    <div class="section-label"><span class="num">§ 07</span> Try it yourself</div>
+    <h2 class="section-title">Same engine, <em>your</em> inputs.</h2>
+    <p class="section-intro">A simplified version of the real scoring logic — evidence outranks self-report, same as the actual reconciler. The full system also clones and analyzes a real GitHub repo; this picker approximates that with a yes/no for speed.</p>
+
+    <div class="picker">
+      <div class="picker-head">
+        <span>gap_score<span class="accent">.compute()</span></span>
+        <span><span class="status-dot"></span>ready</span>
+      </div>
+      <div class="picker-body">
+        <div class="picker-inputs">
+          <div class="picker-group">
+            <div class="picker-label"><span class="num">1</span>Self-rated Python</div>
+            <div id="py-group"></div>
+          </div>
+          <div class="picker-group">
+            <div class="picker-label"><span class="num">2</span>Real GitHub project?</div>
+            <div id="gh-group"></div>
+          </div>
+          <div class="picker-group">
+            <div class="picker-label"><span class="num">3</span>Target role</div>
+            <div id="role-group"></div>
+          </div>
+        </div>
+        <div class="picker-result" id="result-panel">
+          <div class="result-empty">Pick all three to see a live gap score.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>15/15 evals · evidence-grounded, not generated</div>
+    <div class="ornament">/// /// ///</div>
+    <div>CareerGPS · built for 100x Capstone 3</div>
+  </footer>
+
+</div>
+
+<script>
+// ---- Evidence rows ----
+const divergences = [
+  { skill: 'Python', self: 3, evidence: 1 },
+  { skill: 'Manual Testing', self: 3, evidence: 1 },
+  { skill: 'MySQL', self: 2, evidence: 1 },
+  { skill: 'Git', self: 2, evidence: 1 },
+];
+const evWrap = document.getElementById('ev-rows');
+divergences.forEach(d => {
+  const row = document.createElement('div');
+  row.className = 'ev-row';
+  row.innerHTML = `
+    <div class="ev-name">${d.skill}</div>
+    <div class="bar-wrap">
+      <div class="bar-track"><div class="bar-fill" style="width:${d.self/5*100}%;background:#98A4B3"></div></div>
+      <div class="bar-label">self ${d.self}</div>
+    </div>
+    <div class="bar-wrap">
+      <div class="bar-track"><div class="bar-fill" style="width:${d.evidence/5*100}%;background:#B42318"></div></div>
+      <div class="bar-label">evid. ${d.evidence}</div>
+    </div>
+    <div class="ev-flag">diverges</div>
+  `;
+  evWrap.appendChild(row);
+});
+
+// ---- Gap bars ----
+const gaps = [
+  { skill: 'API development', sev: 'severe' },
+  { skill: 'backend system implementation', sev: 'severe' },
+  { skill: 'database management', sev: 'severe' },
+  { skill: 'scalable backend applications', sev: 'severe' },
+  { skill: 'server-side technologies', sev: 'severe' },
+  { skill: 'RESTful API design', sev: 'severe' },
+  { skill: 'PostgreSQL or MySQL', sev: 'moderate' },
+  { skill: 'schema design', sev: 'severe' },
+  { skill: 'query optimization', sev: 'severe' },
+];
+const sevColor = { severe: '#B42318', moderate: '#B45309', minor: '#0E7C66' };
+const sevWidth = { severe: 92, moderate: 52, minor: 22 };
+const gapWrap = document.getElementById('gap-rows');
+gaps.forEach(g => {
+  const row = document.createElement('div');
+  row.className = 'gap-row';
+  row.innerHTML = `
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px">${g.skill}</div>
+    <div class="gap-track"><div class="gap-fill" style="width:${sevWidth[g.sev]}%;background:${sevColor[g.sev]}"></div></div>
+    <div class="gap-sev" style="color:${sevColor[g.sev]}">${g.sev}</div>
+  `;
+  gapWrap.appendChild(row);
+});
+
+// ---- Weekly tasks ----
+const tasks = [
+  { skill: 'API development', task: 'Build a small REST API with at least 2 endpoints (FastAPI or Flask).', aid: 'While building: paste error messages into Claude or ChatGPT and ask for the root cause, not just the fix — small, specific feedback loops beat a long tutorial.' },
+  { skill: 'backend system implementation', task: 'Build one end-to-end feature: an endpoint that reads/writes to a real database.', aid: 'While building: ask Claude to review your endpoint code for one specific improvement (error handling, structure, or naming) after it runs.' },
+  { skill: 'database management', task: 'Build a small project with a schema and CRUD operations.', aid: 'Before building: ask Claude or NotebookLM for a short mind-map of how foreign keys and joins work, then explain it back in your own words before coding.' },
+  { skill: 'scalable backend applications', task: 'Add basic error handling and input validation to a project.', aid: 'While building: paste your validation errors into Claude and ask why the error happens, not just how to silence it.' },
+];
+const taskWrap = document.getElementById('task-cards');
+tasks.forEach((t, i) => {
+  const card = document.createElement('div');
+  card.className = 'task-card';
+  card.innerHTML = `
+    <span class="task-num">${i+1}.</span>${t.task}
+    <div class="task-meta"><span class="lbl">why</span>'${t.skill}' is a severe gap with zero current evidence.</div>
+    <div class="task-meta"><span class="lbl">verify</span>Push working code to a public GitHub repo with a README — this becomes new evidence the system can detect on your next check-in.</div>
+    <div class="task-meta"><span class="lbl">learn faster</span>${t.aid}</div>
+  `;
+  taskWrap.appendChild(card);
+});
+const moreNote = document.createElement('div');
+moreNote.className = 'task-more';
+moreNote.textContent = '5 more gaps exist, intentionally left off this week\'s list.';
+taskWrap.appendChild(moreNote);
+
+// ---- Intake form ----
+const RATING_SKILLS = ['Python', 'SQL', 'Git', 'System Design', 'Manual Testing', 'Communication'];
+const ratingState = {};
+const ratingWrap = document.getElementById('rating-rows');
+RATING_SKILLS.forEach(skill => {
+  ratingState[skill] = 0;
+  const row = document.createElement('div');
+  row.className = 'rating-row';
+  row.innerHTML = `
+    <span class="rating-skill">${skill}</span>
+    <input type="range" min="0" max="5" value="0" oninput="cgRateSkill('${skill}', this.value, this)">
+    <span class="rating-val" id="rval-${skill.replace(/\\s/g,'')}">0</span>
+  `;
+  ratingWrap.appendChild(row);
+});
+
+function cgRateSkill(skill, val) {
+  ratingState[skill] = parseInt(val, 10);
+  document.getElementById('rval-' + skill.replace(/\s/g, '')).textContent = val;
+}
+
+function cgFileChosen(input, labelId) {
+  const label = document.getElementById(labelId);
+  if (input.files && input.files.length) {
+    label.textContent = [...input.files].map(f => f.name).join(', ');
+  } else {
+    label.textContent = '';
+  }
+}
+
+function cgBuildCommand() {
+  const name = document.getElementById('f-name').value.trim() || 'Candidate';
+  const role = document.getElementById('f-role').value;
+  const location = document.getElementById('f-location').value.trim();
+  const tier = document.getElementById('f-tier').value.trim();
+  const github = document.getElementById('f-github').value.trim();
+  const resumeFile = document.getElementById('f-resume').files[0];
+
+  const actualRole = role === '__other' ? '<your role here>' : (role || '<role>');
+  let cmd = `python3 run_careergps.py --name "${name}" --role "${actualRole}"`;
+  if (location) cmd += ` --location "${location}"`;
+  if (resumeFile) cmd += ` --resume "data/${resumeFile.name}"`;
+  if (github) cmd += ` --github "${github}"`;
+  if (tier) cmd += ` --college-tier "${tier}"`;
+  Object.entries(ratingState).forEach(([skill, val]) => {
+    if (val > 0) cmd += ` --self-rating "${skill}=${val}"`;
+  });
+  return cmd;
+}
+
+function cgSubmitIntake() {
+  const cmd = cgBuildCommand();
+  const role = document.getElementById('f-role').value;
+  const out = document.getElementById('intake-output');
+
+  out.innerHTML = `
+    <div style="background:#fff;border:1px solid var(--line-soft);border-radius:8px;padding:18px 20px;box-shadow:var(--shadow)">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px">this is the real command your inputs map to</div>
+      <div style="background:var(--ink);color:#fff;font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:12px 14px;border-radius:6px;overflow-x:auto;white-space:pre-wrap;word-break:break-all">${cmd}</div>
+      <div style="font-size:13px;color:var(--ink-2);margin-top:12px;font-style:italic">
+        Run this from the downloaded <code class="mono" style="font-style:normal">careergps/</code> folder to get a real, evidence-grounded report —
+        actually cloning your GitHub repo, actually parsing your resume, actually scoring the gap against sourced job data.
+        This page can't execute Python or clone repos, so below is Priya's real verified output as the worked example of what you'd get.
+      </div>
+    </div>
+  `;
+  document.getElementById('ev-rows').closest('section').scrollIntoView({ behavior: 'smooth' });
+}
+
+function cgLoadPriyaExample() {
+  document.getElementById('f-name').value = 'Priya Deshmukh';
+  document.getElementById('f-role').value = 'Backend Engineer';
+  document.getElementById('f-location').value = 'Pune';
+  document.getElementById('f-tier').value = 'NAAC B+, Nagpur';
+  document.getElementById('f-github').value = 'https://github.com/krishna17092004/SkillUp';
+  const ratings = { Python: 3, SQL: 2, Git: 2, 'Manual Testing': 3 };
+  document.querySelectorAll('#rating-rows input[type="range"]').forEach((input, idx) => {
+    const skill = RATING_SKILLS[idx];
+    if (ratings[skill] !== undefined) {
+      input.value = ratings[skill];
+      cgRateSkill(skill, ratings[skill]);
+    }
+  });
+  cgSubmitIntake();
+}
+
+// ---- Interactive picker ----
+const state = { py: null, gh: null, role: null };
+
+function buildGroup(containerId, key, options) {
+  const c = document.getElementById(containerId);
+  options.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'pbtn';
+    b.textContent = opt.label;
+    b.onclick = () => {
+      [...c.querySelectorAll('.pbtn')].forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state[key] = opt.value;
+      renderPicker();
+    };
+    c.appendChild(b);
+  });
+}
+buildGroup('py-group', 'py', [
+  { label: '1 — barely used it', value: 1 },
+  { label: '3 — comfortable', value: 3 },
+  { label: '5 — very strong', value: 5 },
+]);
+buildGroup('gh-group', 'gh', [
+  { label: 'No', value: 0 },
+  { label: 'Yes, basic', value: 1 },
+  { label: 'Yes, w/ tests + errors', value: 3 },
+]);
+buildGroup('role-group', 'role', [
+  { label: 'Backend Engineer', value: 'backend' },
+  { label: 'QA Automation', value: 'qa' },
+]);
+
+function renderPicker() {
+  const panel = document.getElementById('result-panel');
+  const filled = [state.py, state.gh, state.role].filter(v => v !== null).length;
+  if (filled < 3) {
+    panel.innerHTML = `<div class="result-empty">${filled} of 3 selected.</div>`;
+    return;
+  }
+  // Mirrors the real precedence rule: GitHub evidence > self-report.
+  // An unverified self-rating alone is capped at "awareness" level (1),
+  // same as resume_parser.py's rule - a claim isn't competence.
+  const effectiveLevel = state.gh > 0 ? state.gh : Math.min(state.py, 1);
+
+  const totalReqs = state.role === 'backend' ? 9 : 6;
+  const matched = effectiveLevel >= 3 ? Math.round(totalReqs * 0.4) : effectiveLevel >= 1 ? Math.round(totalReqs * 0.1) : 0;
+  const gapScore = Math.max(0, (1 - matched / totalReqs)).toFixed(2);
+  const readiness = gapScore > 0.7 ? 'not yet competitive' : gapScore > 0.4 ? 'close' : 'competitive';
+  const color = readiness === 'not yet competitive' ? '#B42318' : readiness === 'close' ? '#B45309' : '#0E7C66';
+
+  const explain = state.gh > 0
+    ? `A real GitHub repo carries more weight than a self-rating, same as the actual reconciler's evidence-first rule.`
+    : `No GitHub evidence given, so the self-rating alone is capped low — an unverified claim can't outrank missing evidence.`;
+
+  panel.innerHTML = `
+    <div class="result-readout">
+      <div class="result-score" style="color:${color}">${gapScore}</div>
+      <div class="result-readiness" style="color:${color}">${readiness}</div>
+    </div>
+    <div class="result-explain">${explain}</div>
+  `;
+}
+</script>
+</body>
+</html>
